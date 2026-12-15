@@ -3,8 +3,14 @@ from telebot import types
 from googletrans import Translator
 import os
 from docx import Document
+from dotenv import load_dotenv
 
-TOKEN = '7070540338:AAEPZt1coLPBStYKghx39IOdj8OMF0UWRKA'
+load_dotenv()
+
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+
+if not TOKEN:
+    raise ValueError("Telegram bot token not found!")
 
 bot = telebot.TeleBot(TOKEN)
 
